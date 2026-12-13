@@ -1,0 +1,90 @@
+/* Shared styles for the home page and the project pages. Plain black on white. */
+
+body {
+  max-width: 44rem;
+  margin: 3rem auto 4rem;
+  padding: 0 1.25rem;
+  font: 18px/1.6 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, "Times New Roman", serif;
+  color: #111;
+  background: #fff;
+}
+
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3rem; }
+h2 {
+  font-size: 1.2rem;
+  margin: 2.6rem 0 1rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid #ddd;
+}
+h3 { font-size: 1rem; margin: 0; }
+p { margin: 0 0 .8rem; }
+ul { margin: .3rem 0 .8rem; padding-left: 1.2rem; }
+li { margin: .15rem 0; }
+a { color: inherit; text-underline-offset: 2px; }
+a:hover { color: #555; }
+code, pre { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: .85em; }
+pre { overflow-x: auto; padding: .8rem 1rem; background: #f6f6f6; line-height: 1.45; }
+
+.muted { color: #666; }
+
+/* ---------- Home page header: photo next to the name ---------- */
+
+.intro { display: flex; gap: 1.5rem; align-items: center; }
+.intro img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; flex: none; }
+.intro h1 { font-size: 3rem; line-height: 1.1; margin: 0; }
+.intro p { margin: 0; }
+.intro .links { margin-top: .35rem; font-size: 1.05rem; }
+@media (max-width: 36rem) {
+  .intro { flex-direction: column; align-items: flex-start; }
+}
+
+/* Section links between the header and About */
+.toc { margin: 1.8rem 0 0; color: #666; }
+.toc a { white-space: nowrap; }
+
+/* ---------- Year column + content (experience, games, projects) ---------- */
+
+.entry {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  column-gap: 1rem;
+  margin: 0 0 1.3rem;
+}
+.entry .when { color: #666; font-variant-numeric: tabular-nums; }
+.entry p { margin: .15rem 0; }
+.entry ul { margin: .3rem 0 0; }
+@media (max-width: 36rem) {
+  .entry { grid-template-columns: 1fr; }
+}
+
+/* ---------- Project and work pages ---------- */
+
+.back { margin-bottom: 2rem; }
+.meta { color: #666; margin-bottom: 1.5rem; }
+figure { margin: 1.5rem 0; }
+figure img, figure video { display: block; max-width: 100%; height: auto; border: 1px solid #ddd; }
+figcaption { color: #666; font-size: .9rem; margin-top: .4rem; }
+
+/* A row of photos at equal height: each image's flex-grow is its aspect ratio */
+figure.photos { display: flex; gap: .6rem; }
+figure.photos img { min-width: 0; width: 100%; height: auto; border: 0; }
+figure.photos + figure.photos { margin-top: -.9rem; }   /* rows sit .6rem apart, like the gap */
+@media (max-width: 36rem) {
+  figure.photos { flex-direction: column; }
+}
+.placeholder {
+  border: 1px dashed #bbb;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: #888;
+}
+.site-footer {
+  margin-top: 3rem;
+  padding-top: .8rem;
+  border-top: 1px solid #ddd;
+  color: #666;
+  font-size: .9rem;
+}
+
+/* Drafting notes: visible only so they get resolved. Remove before publishing. */
+.todo { background: #fff3a8; padding: 0 .25rem; font-size: .9em; }
